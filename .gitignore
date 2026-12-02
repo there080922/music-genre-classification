@@ -1,0 +1,17 @@
+
+# Dataset audio
+dataset/
+
+# Hasil ekstraksi dan standardisasi
+outputs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Editor
+.vscode/
