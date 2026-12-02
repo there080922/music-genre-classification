@@ -15,3 +15,7 @@ venv/
 
 # Editor
 .vscode/
+
+# Dataset
+dataset/
+dataset.zip
