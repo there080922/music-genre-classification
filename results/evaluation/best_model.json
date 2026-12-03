@@ -1,0 +1,7 @@
+{
+  "best_experiment": "late_fusion_rbf",
+  "best_feature": "late_fusion",
+  "best_kernel": "rbf",
+  "model_path": "D:\\music-genre-classification\\genre-app\\models\\genre_model.joblib",
+  "comparison_path": "D:\\music-genre-classification\\results\\evaluation\\model_comparison.csv"
+}

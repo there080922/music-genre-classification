@@ -40,9 +40,9 @@ Setiap segmen direpresentasikan oleh 64 fitur:
 
 ## Struktur Dataset
 
-Dataset audio disimpan secara lokal di:
+Dataset audio disimpan secara lokal di salah satu susunan berikut:
 
-`dataset/genres_original/`
+`dataset/genres_original/<genre>/*.wav` atau `dataset/<genre>/*.wav`
 
 Dataset tidak disertakan dalam repository.
 
@@ -65,6 +65,22 @@ python src/dataset_split.py
 ```bash
 python src/cross_validation.py
 ```
+
+## Melatih dan Menjalankan Aplikasi
+
+Pastikan dataset GTZAN tersedia di `dataset/genres_original/`, lalu jalankan dari
+folder utama proyek:
+
+```bash
+python src/extract_dataset.py
+python src/dataset_split.py
+python src/cross_validation.py
+python genre-app/train.py
+cd genre-app
+python -m streamlit run app.py
+```
+
+Model akan disimpan ke `genre-app/models/genre_model.joblib`.
 
 ## Catatan
 
