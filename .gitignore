@@ -9,6 +9,11 @@ outputs/
 __pycache__/
 *.pyc
 
+# Generated model candidates, backups, and experiment registry
+genre-app/models/candidates/
+genre-app/models/backups/
+genre-app/models/experiment_registry.sqlite3*
+
 # Virtual environment
 venv/
 .venv/

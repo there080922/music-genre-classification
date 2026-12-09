@@ -20,7 +20,8 @@ class HistoryDatabase:
                     genre_prediksi TEXT NOT NULL,
                     probabilitas REAL NOT NULL,
                     model_digunakan TEXT NOT NULL,
-                    waktu_prediksi TEXT NOT NULL
+                    waktu_prediksi TEXT NOT NULL,
+                    username TEXT
                 )
                 """
             )
@@ -33,14 +34,17 @@ class HistoryDatabase:
                     "ALTER TABLE riwayat_prediksi "
                     "ADD COLUMN model_digunakan TEXT NOT NULL DEFAULT 'Tidak diketahui'"
                 )
+            if "username" not in columns:
+                conn.execute("ALTER TABLE riwayat_prediksi ADD COLUMN username TEXT")
 
-    def insert(self, nama_file, genre, probabilitas, model_name):
+    def insert(self, nama_file, genre, probabilitas, model_name, username=None):
         with sqlite3.connect(self.db_path) as conn:
             conn.execute(
                 """
                 INSERT INTO riwayat_prediksi
-                (nama_file, genre_prediksi, probabilitas, model_digunakan, waktu_prediksi)
-                VALUES (?, ?, ?, ?, ?)
+                (nama_file, genre_prediksi, probabilitas, model_digunakan,
+                 waktu_prediksi, username)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     nama_file,
@@ -48,23 +52,28 @@ class HistoryDatabase:
                     float(probabilitas),
                     model_name,
                     datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    username,
                 ),
             )
 
-    def fetch_all(self, search=""):
+    def fetch_all(self, search="", username=None):
         query = """
             SELECT id_prediksi, nama_file, genre_prediksi, probabilitas,
                    model_digunakan, waktu_prediksi
             FROM riwayat_prediksi
-            WHERE nama_file LIKE ? OR genre_prediksi LIKE ? OR model_digunakan LIKE ?
-            ORDER BY id_prediksi DESC
         """
+        query += (
+            " WHERE (nama_file LIKE ? OR genre_prediksi LIKE ? "
+            "OR model_digunakan LIKE ?)"
+        )
+        parameters = [f"%{search}%" for _ in range(3)]
+        if username is not None:
+            query += " AND username = ? COLLATE NOCASE"
+            parameters.append(username)
+        query += " ORDER BY id_prediksi DESC"
         with sqlite3.connect(self.db_path) as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute(
-                query,
-                tuple(f"%{search}%" for _ in range(3)),
-            ).fetchall()
+            rows = conn.execute(query, parameters).fetchall()
         return [dict(row) for row in rows]
 
     def clear(self):
